@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Professional Carpenter</title>
+<style>
+  :root{--brand:#0e7a2e;--dark:#0f172a;--muted:#64748b;--card:#ffffff;--bg:#f4f6f8}
+  *{box-sizing:border-box}html,body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0b1324;scroll-behavior:smooth}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .container{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:8px}
+  .brand{font-weight:900;color:var(--brand)}.menu{display:flex;gap:10px;flex-wrap:wrap}
+  .menu a{padding:8px 10px;border-radius:10px}.menu a:hover,.menu a.active{background:var(--brand);color:#fff}
+  .hamburger{display:none;border:1px solid #e5e7eb;border-radius:10px;padding:8px;background:#fff}
+  @media (max-width:900px){.menu{display:none;flex-direction:column;background:#fff;position:absolute;left:0;right:0;top:62px;padding:8px;border-bottom:1px solid #e5e7eb}.menu.open{display:flex}.hamburger{display:flex}}
+  .hero{background:url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4') center/cover no-repeat;color:#fff}
+  .shade{backdrop-filter:brightness(85%);background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45))}
+  .hero-inner{padding:60px 0}.hero h1{margin:0 0 8px;font-size:32px}
+  .btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700}
+  .btn.secondary{background:#fff;color:var(--brand);border-color:#e5e7eb}
+  .section{padding:36px 0}.section h2{margin:0 0 8px;color:var(--brand)}.sub{color:var(--muted);margin:0 0 16px}
+  .grid{display:grid;gap:14px}
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:900px){.cols-3,.cols-4{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.cols-2,.cols-3,.cols-4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:transform .08s ease, box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(0,0,0,.06)}
+  .card .body{padding:12px}.title{font-weight:800}.muted{color:#6b7280;font-size:14px}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#e8f5ee;color:#0c5b2b;font-weight:700;font-size:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .price{font-weight:900;color:#0a6a2e}
+  .qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border:1px solid #cbd5e1;background:#fff;border-radius:8px}
+  .add{padding:8px 10px;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;font-weight:700}
+  .cart-box{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+  .cart-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-bottom:1px dashed #e5e7eb;padding:8px 0}
+  .cart-item:last-child{border-bottom:0}
+  .rm{border:1px solid #ef4444;background:#fff;color:#ef4444;border-radius:8px;padding:4px 8px}
+  footer{background:var(--dark);color:#c7d2fe;padding:20px;text-align:center;margin-top:24px}
+  .wa{position:fixed;right:14px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:12px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 18px rgba(0,0,0,.18);z-index:55}
+  .top-btn{position:fixed;right:14px;bottom:78px;background:#111;color:#fff;border-radius:10px;padding:8px 10px;display:none}
+  .top-btn.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">Professional Carpenter</div>
+    <button id="hamburger" class="hamburger" aria-label="Open Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="menu" class="menu">
+      <a href="#home" class="active">Home</a>
+      <a href="#woods">Woods</a>
+      <a href="#piping">Piping</a>
+      <a href="#wiring">Wiring</a>
+      <a href="#roofing">Roofing</a>
+      <a href="#materials">Materials</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="shade">
+    <div class="container hero-inner">
+      <h1>Precision Woodworks & Roofing</h1>
+      <p>Quality carpentry, piping, and wiring — built to last.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn secondary" href="#contact">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="woods" class="section">
+  <div class="container">
+    <h2>Woods</h2>
+    <p class="sub">Hardwoods & engineered boards for furniture, doors, frames, cabinetry.</p>
+    <div class="grid cols-3">
+      <div class="card"><img src="https://images.unsplash.com/photo-1586201375761-83865001e17d" alt=""><div class="body"><div class="row"><span class="title">Hardwood Planks</span><span class="pill">Mahogany</span></div><p class="muted">Premium grain for furniture & floors.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1505852679233-d9fd70aff56d" alt=""><div class="body"><div class="row"><span class="title">Marine Plywood</span><span class="pill">Water-Resistant</span></div><p class="muted">Great for kitchens & baths.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1454179083322-198bb4daae1b" alt=""><div class="body"><div class="row"><span class="title">Structural Timber</span><span class="pill">Beams</span></div><p class="muted">Load-bearing frames & roofing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="piping" class="section" style="background:#eef7f0">
+  <div class="container">
+    <h2>Piping</h2><p class="sub">Leak-proof supply & drainage solutions.</p>
+    <div class="grid cols-3">
+      <div class="card"><img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e"><div class="body"><div class="title">PVC & PPR Lines</div><p class="muted">Hot/cold lines with durable joints.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1519098901909-b1553a4d4173"><div class="body"><div class="title">Copper Systems</div><p class="muted">High-pressure specialty installs.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1556228578-8301d3f2d0b6"><div class="body"><div class="title">Drainage & Vent</div><p class="muted">Correct slopes & venting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="wiring" class="section">
+  <div class="container">
+    <h2>Wiring</h2><p class="sub">Safe, neat electrical layouts for lighting & power.</p>
+    <div class="grid cols-3">
+      <div class="card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475"><div class="body"><div class="title">Panels & Breakers</div><p class="muted">Balanced loads, labeled circuits.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231"><div class="body"><div class="title">Lighting Plans</div><p class="muted">Ambient, task, accent setups.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b"><div class="body"><div class="title">Smart Systems</div><p class="muted">Switches, sensors, safety.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="roofing" class="section" style="background:#eef7f0">
+  <div class="container">
+    <h2>Roofing</h2><p class="sub">Durable roofs with precise carpentry & weatherproofing.</p>
+    <div class="grid cols-3">
+      <div class="card"><img src="https://images.unsplash.com/photo-1600585154340-1e4ce9a0b6cf"><div class="body"><div class="title">Timber Framing</div><p class="muted">Trusses & rafters to spec.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1597001833585-8909f1bfe8d2"><div class="body"><div class="title">Shingles & Sheets</div><p class="muted">Clean overlaps & finishes.</p></div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1597001833670-5a6a4fbb7a57"><div class="body"><div class="title">Waterproofing</div><p class="muted">Underlayment & flashing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="materials" class="section">
+  <div class="container">
+    <h2>Materials for Sale</h2><p class="sub">Real cart with localStorage + Paystack checkout.</p>
+    <div class="grid cols-4" id="materialsGrid"></div>
+
+    <div class="cart-box">
+      <div class="row" style="margin-bottom:8px">
+        <strong>Cart</strong>
+        <button id="clearCart" class="rm" title="Clear Cart">Clear</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="row" style="margin-top:10px"><span class="muted">Subtotal</span><strong id="subtotal">₦0</strong></div>
+      <div class="row"><span class="muted">VAT (7.5%)</span><strong id="vat">₦0</strong></div>
+      <div class="row"><span>Total</span><strong id="total">₦0</strong></div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button id="downloadReceipt" class="btn secondary" style="border-color:#111;color:#111">Download Receipt (.txt)</button>
+        <button id="paystackBtn" class="btn">Pay with Paystack</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section" style="background:#eef7f0">
+  <div class="container">
+    <h2>Projects</h2><p class="sub">Recent work across carpentry, piping, wiring & roofing.</p>
+    <div class="grid cols-3" id="projectGrid"></div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <h2>Services</h2><p class="sub">Design → Build → Finish. New builds, renovations, maintenance.</p>
+    <div class="grid cols-3">
+      <div class="card"><div class="body"><div class="title">Custom Furniture</div><p class="muted">Wardrobes, cabinets, doors, shelves.</p></div></div>
+      <div class="card"><div class="body"><div class="title">Fit-outs</div><p class="muted">Ceilings, partitions, coordination with MEP.</p></div></div>
+      <div class="card"><div class="body"><div class="title">Repairs</div><p class="muted">Leaks, re-wiring, hinges, refinishing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section" style="background:#eef7f0">
+  <div class="container">
+    <h2>Contact</h2><p class="sub">Send a message — we’ll reply with a quote & timeline.</p>
+    <form id="contactForm">
+      <input name="name" placeholder="Your name" required style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px"/>
+      <input name="phone" placeholder="Phone/WhatsApp" required style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px"/>
+      <input name="email" type="email" placeholder="Email (optional)" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px"/>
+      <textarea name="message" placeholder="Tell us about your project…" required style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;min-height:110px;margin-bottom:10px"></textarea>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn" type="submit">Send via WhatsApp</button>
+        <button id="sendEmail" class="btn secondary" type="button">Send via Email</button>
+      </div>
+      <div class="muted" style="margin-top:6px">WhatsApp/email open prefilled messages (you can edit before sending).</div>
+    </form>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Professional Carpenter — Woods • Roofing • Piping • Wiring • Projects • Services • Materials</footer>
+
+<a class="wa" href="https://wa.me/2348113722088?text=Hi%20Carpenter%2C%20I%20need%20a%20quote" target="_blank" rel="noopener">WhatsApp</a>
+<button id="toTop" class="top-btn">Top ↑</button>
+
+<script>
+// ---------- Config ----------
+const PAYSTACK_PUBLIC_KEY = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxx"; // <-- put your test key
+const WA_NUMBER = "2348113722088"; // change if needed
+
+// ---------- Nav ----------
+const burger = document.getElementById('hamburger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', ()=> menu.classList.toggle('open'));
+menu.addEventListener('click', e=>{ if(e.target.tagName==='A') menu.classList.remove('open') });
+
+// Active link + top button
+const links = menu.querySelectorAll('a');
+const sections = [...links].map(a=>document.querySelector(a.getAttribute('href')));
+function setActive(){
+  const y = window.scrollY + 100;
+  sections.forEach((sec,i)=>{
+    if(!sec) return;
+    const top = sec.offsetTop, bot = top + sec.offsetHeight;
+    if(y>=top && y<bot){ links.forEach(l=>l.classList.remove('active')); links[i].classList.add('active'); }
+  });
+  document.getElementById('toTop').classList.toggle('show', window.scrollY>500);
+}
+addEventListener('scroll', setActive); setActive();
+document.getElementById('toTop').onclick = ()=> window.scrollTo({top:0, behavior:'smooth'});
+
+// ---------- Projects ----------
+const PROJECTS = [
+  'https://images.unsplash.com/photo-1501045661006-fcebe0257c3f',
+  'https://images.unsplash.com/photo-1524758631624-e2822e304c36',
+  'https://images.unsplash.com/photo-1481277542470-605612bd2d61',
+  'https://images.unsplash.com/photo-1581092795360-fd1ca04f0952',
+  'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b',
+  'https://images.unsplash.com/photo-1600585154340-1e4ce9a0b6cf'
+];
+document.getElementById('projectGrid').innerHTML = PROJECTS.map(src=>`
+  <div class="card"><img src="${src}&auto=format&fit=crop&w=1200&q=60" alt="Project"></div>
+`).join('');
+
+// ---------- Materials + Cart ----------
+const MATERIALS = [
+  {id:'ply12', name:'Plywood 12mm (sheet)', price: 13500},
+  {id:'ply18', name:'Plywood 18mm (sheet)', price: 17500},
+  {id:'2x4',   name:'Timber 2x4 (length)',  price: 2800},
+  {id:'hinge', name:'Door Hinges (pair)',    price: 1600},
+  {id:'screw', name:'Screw Set (200pcs)',    price: 2400},
+  {id:'wire',  name:'Electrical Wire 1.5mm', price: 12500},
+  {id:'pipe',  name:'PVC Pipe 1" (length)',  price: 1800},
+  {id:'sheet', name:'Roofing Sheet (sqm)',   price: 5200},
+];
+const CART_KEY = 'carpentry_cart_html';
+let cart = loadCart();
+function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)||'{}'); }catch{return {}} }
+function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+function currency(n){ return '₦' + (n||0).toLocaleString(); }
+
+const grid = document.getElementById('materialsGrid');
+grid.innerHTML = MATERIALS.map(m=>`
+  <div class="card">
+    <div class="body">
+      <div class="title">${m.name}</div>
+      <div class="row" style="margin:8px 0">
+        <span class="price">${currency(m.price)}</span>
+        <span class="qty">
+          <button data-dec="${m.id}">-</button>
+          <button data-inc="${m.id}">+</button>
+        </span>
+      </div>
+      <button class="add" data-add="${m.id}">Add</button>
+    </div>
+  </div>
+`).join('');
+
+grid.addEventListener('click', e=>{
+  const id = e.target.getAttribute('data-inc') || e.target.getAttribute('data-dec') || e.target.getAttribute('data-add');
+  if(!id) return;
+  if(e.target.hasAttribute('data-inc') || e.target.hasAttribute('data-add')) cart[id] = (cart[id]||0)+1;
+  if(e.target.hasAttribute('data-dec')) cart[id] = Math.max(0,(cart[id]||0)-1);
+  if(cart[id]===0) delete cart[id];
+  saveCart(); renderCart();
+});
+
+const cartItemsEl = document.getElementById('cartItems');
+function renderCart(){
+  const entries = Object.entries(cart).map(([id,qty])=>{
+    const it = MATERIALS.find(x=>x.id===id); if(!it) return null;
+    return {...it, qty, sum: it.price*qty};
+  }).filter(Boolean);
+  cartItemsEl.innerHTML = entries.length? entries.map(it=>`
+    <div class="cart-item">
+      <div><div class="title">${it.name}</div><div class="muted">x ${it.qty}</div></div>
+      <div class="qty" data-id="${it.id}">
+        <button data-dec>-</button><button data-inc>+</button>
+      </div>
+      <div><strong>${currency(it.sum)}</strong> <button class="rm" data-del>Remove</button></div>
+    </div>
+  `).join('') : '<div class="muted">Cart is empty.</div>';
+  const subtotal = entries.reduce((a,x)=>a+x.sum,0);
+  const vat = Math.round(subtotal*0.075);
+  const total = subtotal + vat;
+  document.getElementById('subtotal').textContent = currency(subtotal);
+  document.getElementById('vat').textContent = currency(vat);
+  document.getElementById('total').textContent = currency(total);
+}
+renderCart();
+
+cartItemsEl.addEventListener('click', e=>{
+  const row = e.target.closest('.cart-item'); if(!row) return;
+  const id = row.querySelector('.qty').dataset.id;
+  if(e.target.hasAttribute('data-inc')) cart[id]=(cart[id]||1)+1;
+  if(e.target.hasAttribute('data-dec')) cart[id]=Math.max(0,(cart[id]||1)-1);
+  if(e.target.hasAttribute('data-del')) delete cart[id];
+  if(cart[id]===0) delete cart[id];
+  saveCart(); renderCart();
+});
+document.getElementById('clearCart').onclick = ()=>{ if(confirm('Clear entire cart?')){ cart={}; saveCart(); renderCart(); } };
+
+// Receipt
+document.getElementById('downloadReceipt').onclick = ()=>{
+  const lines=['Professional Carpenter — Receipt','','Items:'];
+  let subtotal=0;
+  Object.entries(cart).forEach(([id,qty])=>{
+    const it=MATERIALS.find(x=>x.id===id); if(!it) return;
+    const sum=it.price*qty; subtotal+=sum;
+    lines.push(`- ${it.name} x${qty} = ₦${sum.toLocaleString()}`);
+  });
+  const vat=Math.round(subtotal*0.075), total=subtotal+vat;
+  lines.push('',`Subtotal: ₦${subtotal.toLocaleString()}`,`VAT (7.5%): ₦${vat.toLocaleString()}`,`TOTAL: ₦${total.toLocaleString()}`);
+  const blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='receipt.txt'; a.click(); URL.revokeObjectURL(a.href);
+};
+
+// ---------- Paystack (Inline) ----------
+(function ensurePaystackScript(){
+  if(document.getElementById('paystack-js')) return;
+  const s=document.createElement('script');
+  s.id='paystack-js'; s.src='https://js.paystack.co/v1/inline.js';
+  document.body.appendChild(s);
+})();
+document.getElementById('paystackBtn').onclick = ()=>{
+  const totalText = document.getElementById('total').textContent.replace(/[^\d]/g,'');
+  const amountNaira = Number(totalText||'0');
+  if(!amountNaira){ alert('Cart total is ₦0'); return; }
+  if(!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes('xxxx')){ alert('Set your Paystack PUBLIC key in the file first.'); return; }
+  if(!window.PaystackPop){ alert('Loading Paystack… try again in a second.'); return; }
+
+  const handler = window.PaystackPop.setup({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: 'buyer@example.com',
+    amount: amountNaira*100,
+    currency: 'NGN',
+    ref: 'CARP-' + Date.now(),
+    callback: function (resp) {
+      alert('Payment successful! Ref: '+resp.reference);
+      // Optional: download receipt tagged with ref:
+      document.getElementById('downloadReceipt').click();
+      // Clear cart:
+      cart={}; saveCart(); renderCart();
+    },
+    onClose: function(){ console.log('Paystack closed'); },
+    label: 'Professional Carpenter'
+  });
+  handler.openIframe();
+};
+
+// ---------- Contact ----------
+document.getElementById('contactForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  const msg=encodeURIComponent(
+`Hi Professional Carpenter,
+Name: ${d.get('name')}
+Phone: ${d.get('phone')}
+Email: ${d.get('email')||'-'}
+Message: ${d.get('message')}
+
+Sent from website.`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`,'_blank');
+});
+document.getElementById('sendEmail').onclick = ()=>{
+  const f=new FormData(document.getElementById('contactForm'));
+  const subject=encodeURIComponent('New Carpentry Inquiry');
+  const body=encodeURIComponent(
+`Name: ${f.get('name')}
+Phone: ${f.get('phone')}
+Email: ${f.get('email')||'-'}
+
+Message:
+${f.get('message')}
+
+-- Sent from site --`);
+  window.location.href=`mailto:wigatech9@gmail.com?subject=${subject}&body=${body}`;
+};
+
+// ---------- Footer Year ----------
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
